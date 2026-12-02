@@ -1,0 +1,26 @@
+file_format: definition/2
+
+events:
+  - name: device.app.lifecycle
+    requirement_level: recommended
+    stability: development
+    brief: >
+      This event represents an occurrence of a lifecycle transition on Android or iOS platform.
+    note: >
+      Event attributes MUST be used to describe the state of the application
+      at the time of the event.
+
+      This event is meant to be used in conjunction with `os.name`
+      [resource semantic convention](https://opentelemetry.io/docs/specs/semconv/resource/os/) to identify the
+      mobile operating system (e.g. Android, iOS).
+
+      The `android.app.state` and `ios.app.state` attributes are mutually
+      exclusive and MUST NOT be used together. Each attribute MUST be
+      used with its corresponding `os.name` value.
+    attributes:
+      - ref: ios.app.state
+        requirement_level:
+          conditionally_required: if and only if `os.name` is `ios`
+      - ref: android.app.state
+        requirement_level:
+          conditionally_required: if and only if `os.name` is `android`
