@@ -5,7 +5,6 @@ schema_url: https://opentelemetry.io/schemas/client-side-dev/0.1.0-dev
 description: Federated semantic conventions for client-side applications.
 stability: development
 dependencies:
-  # Temporary pin to core after the enduser, session and app conventions moved to the client-side registry.
-  # Restore the release tag once core releases these changes.
+  # Temporary pin to the core commit that excludes the deprecated browser definitions. Restore the release tag once core releases it.
   - schema_url: https://opentelemetry.io/schemas/1.46.0-unreleased
-    registry_path: https://github.com/open-telemetry/semantic-conventions@65610252a434809ed960aefd3c99c950e4435bf8[model]
+    registry_path: https://github.com/open-telemetry/semantic-conventions@b1ea636cc79c5fbf008ddb5945d87a05aee2d94b[model]

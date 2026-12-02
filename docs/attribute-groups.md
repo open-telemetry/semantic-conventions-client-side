@@ -5,6 +5,19 @@
 Attribute group ids are part of this registry's public API surface: consumers
 reference them by id, so renaming one is a breaking change.
 
+## `device`
+
+**Stability:** development
+
+The device on which the process represented by this resource is running.
+
+| Attribute | Type | Requirement level | Description |
+|---|---|---|---|
+| `device.id` | `string` | opt_in | A unique identifier representing the device |
+| `device.manufacturer` | `string` | recommended | The name of the device manufacturer |
+| `device.model.identifier` | `string` | recommended | The model identifier for the device |
+| `device.model.name` | `string` | recommended | The marketing name for the device model |
+
 ## `session-id`
 
 **Stability:** development
