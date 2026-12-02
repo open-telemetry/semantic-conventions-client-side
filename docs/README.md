@@ -12,11 +12,15 @@ in registries it depends on are documented in those respective repos.
 
 ## Attributes
 
-- [`browser`](attributes/browser.md) — 33 attributes
+- [`browser`](attributes/browser.md) — 44 attributes
 - [`device`](attributes/device.md) — 4 attributes
 - [`enduser`](attributes/enduser.md) — 2 attributes
 
 ## Events
 
-- [`browser`](events/browser.md) — 4 events
+- [`browser`](events/browser.md) — 5 events
 - [`device`](events/device.md) — 1 event
+
+## Entities
+
+- [`browser`](entities/browser.md) — 1 entity
