@@ -8,19 +8,24 @@ in registries it depends on are documented in those respective repos.
 
 ## Attribute groups
 
-- [Attribute groups](attribute-groups.md) — 1 group
+- [Attribute groups](attribute-groups.md) — 2 groups
 
 ## Attributes
 
+- [`app`](attributes/app.md) — 12 attributes
 - [`browser`](attributes/browser.md) — 44 attributes
 - [`device`](attributes/device.md) — 4 attributes
 - [`enduser`](attributes/enduser.md) — 2 attributes
+- [`session`](attributes/session.md) — 2 attributes
 
 ## Events
 
+- [`app`](events/app.md) — 4 events
 - [`browser`](events/browser.md) — 5 events
 - [`device`](events/device.md) — 1 event
+- [`session`](events/session.md) — 2 events
 
 ## Entities
 
+- [`app`](entities/app.md) — 1 entity
 - [`browser`](entities/browser.md) — 1 entity
