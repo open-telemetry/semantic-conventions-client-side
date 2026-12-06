@@ -12,7 +12,7 @@ in registries it depends on are documented in those respective repos.
 
 ## Attributes
 
-- [`browser`](attributes/browser.md) — 44 attributes
+- [`browser`](attributes/browser.md) — 46 attributes
 - [`device`](attributes/device.md) — 4 attributes
 - [`enduser`](attributes/enduser.md) — 2 attributes
 

@@ -116,6 +116,8 @@ This event describes the website performance metrics introduced by Google, See [
 | `browser.web_vital.delta` | `double` | required | The delta between the current value and the last-reported value. See [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes). |
 | `browser.web_vital.id` | `string` | required | A unique ID representing this particular metric instance. |
 | `browser.web_vital.name` | `enum` | required | Name of the web vital. |
+| `browser.web_vital.navigation_id` | `int` | recommended | The browser-assigned ID identifying the navigation associated with the web vital. |
 | `browser.web_vital.navigation_type` | `enum` | recommended | The type of navigation, as reported by the [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type), with additional values reported by the web-vitals library. |
+| `browser.web_vital.navigation_url` | `string` | opt_in | The URL of the navigation associated with the web vital. |
 | `browser.web_vital.rating` | `enum` | recommended | The rating of the web vital value against the "good", "needs improvement", and "poor" thresholds defined for the metric. |
 | `browser.web_vital.value` | `double` | required | Value of the web vital. |

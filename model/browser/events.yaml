@@ -181,3 +181,7 @@ events:
         requirement_level: recommended
       - ref: browser.web_vital.navigation_type
         requirement_level: recommended
+      - ref: browser.web_vital.navigation_id
+        requirement_level: recommended
+      - ref: browser.web_vital.navigation_url
+        requirement_level: opt_in
