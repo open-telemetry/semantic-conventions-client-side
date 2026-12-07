@@ -11,9 +11,24 @@ reference them by id, so renaming one is a breaking change.
 
 The device on which the process represented by this resource is running.
 
-| Attribute | Type | Description |
-|---|---|---|
-| `device.id` | `string` | A unique identifier representing the device |
-| `device.manufacturer` | `string` | The name of the device manufacturer |
-| `device.model.identifier` | `string` | The model identifier for the device |
-| `device.model.name` | `string` | The marketing name for the device model |
+| Attribute | Type | Requirement level | Description |
+|---|---|---|---|
+| `device.id` | `string` | opt_in | A unique identifier representing the device |
+| `device.manufacturer` | `string` | recommended | The name of the device manufacturer |
+| `device.model.identifier` | `string` | recommended | The model identifier for the device |
+| `device.model.name` | `string` | recommended | The marketing name for the device model |
+
+## `session-id`
+
+**Stability:** development
+
+Session is defined as the period of time encompassing all activities performed by the application and the actions executed by the end user.
+
+Consequently, a Session is represented as a collection of Logs, Events, and Spans emitted by the Client Application throughout the Session's duration. Each Session is assigned a unique identifier, which is included as an attribute in the Logs, Events, and Spans generated during the Session's lifecycle.
+
+When a session reaches end of life, typically due to user inactivity or session timeout, a new session identifier will be assigned. The previous session identifier may be provided by the instrumentation so that telemetry backends can link the two sessions.
+
+| Attribute | Type | Requirement level | Description |
+|---|---|---|---|
+| `session.id` | `string` | opt_in | A unique ID to identify a session. |
+| `session.previous_id` | `string` | opt_in | The previous `session.id` for this user, when known. |

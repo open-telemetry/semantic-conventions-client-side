@@ -18,3 +18,11 @@ The `android.app.state` and `ios.app.state` attributes are mutually exclusive an
 |---|---|---|---|
 | `android.app.state` | `enum` | conditionally required (if and only if `os.name` is `android`) | This attribute represents the state of the application. |
 | `ios.app.state` | `enum` | conditionally required (if and only if `os.name` is `ios`) | This attribute represents the state of the application. |
+
+### `android.app.state`
+
+The Android lifecycle states are defined in [Activity lifecycle callbacks](https://developer.android.com/guide/components/activities/activity-lifecycle#lifecycle-callbacks), and from which the `OS identifiers` are derived.
+
+### `ios.app.state`
+
+The iOS lifecycle states are defined in the [UIApplicationDelegate documentation](https://developer.apple.com/documentation/uikit/uiapplicationdelegate), and from which the `OS terminology` column values are derived.
