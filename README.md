@@ -27,6 +27,8 @@ Weaver renders them into `/docs/registry` with the shared
 [docs/markdown](https://github.com/open-telemetry/opentelemetry-weaver-packages/tree/main/templates/docs/markdown)
 template from opentelemetry-weaver-packages, pinned in `versions.env`. Public attribute groups
 are documented in [`/docs/attribute-groups.md`](docs/attribute-groups.md).
+When a Renovate pull request changes what they generate, the [Renovate docs](.github/workflows/renovate-docs.yml)
+workflow commits the regenerated docs to it, so reviewing the bump reviews the doc changes too.
 
 The conventions by which the files and directories within `/model` are organized is
 under discussion.

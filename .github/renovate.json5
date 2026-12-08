@@ -8,6 +8,11 @@
   // semconv versions are pinned in model/manifest.yaml. The annotated comments (i.e. `# renovate:`)
   // next to them are used by Renovate to do its thing. Keep a custom manager match string
   // here for each annotated pin.
+  // The Renovate docs workflow commits regenerated docs to Renovate's branches as otelbot.
+  // Listing it keeps Renovate treating those branches as its own, so it goes on rebasing them.
+  "gitIgnoredAuthors": [
+    "197425009+otelbot@users.noreply.github.com"
+  ],
   "customManagers": [
     {
       "customType": "regex",

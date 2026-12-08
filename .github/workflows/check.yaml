@@ -59,6 +59,35 @@ jobs:
       - name: Regenerate docs
         run: make generate-all
 
+      # Renovate PRs only: hand the regenerated docs to the Renovate docs workflow, which commits
+      # them to the PR. Checks the PR's author, not `github.actor`, which is whoever acted last and
+      # is spoofable. A temporary index leaves the checkout's own index to the drift check below.
+      - name: Save the regenerated docs as a patch
+        id: docs-patch
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.user.login == 'renovate[bot]' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GIT_INDEX_FILE: ${{ runner.temp }}/docs-patch.index
+        run: |
+          set -euo pipefail
+          git read-tree HEAD
+          git add --all -- docs
+          git diff --cached --binary --no-renames HEAD -- docs > "$RUNNER_TEMP/docs.patch"
+          if [[ -s "$RUNNER_TEMP/docs.patch" ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the regenerated docs patch
+        if: steps.docs-patch.outputs.exists == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: renovate-docs
+          path: ${{ runner.temp }}/docs.patch
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Check committed docs are in sync
         uses: $/.github/actions/assert-no-drift
         with:
