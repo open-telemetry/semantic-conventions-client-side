@@ -1,0 +1,8 @@
+# Settings for the shared docs/markdown template (`make generate-docs`).
+
+# Where the attributes this registry imports are documented. The key is the schema_url the
+# dependency declares in its own manifest (here core's `semconv-dev/...`), not the one
+# model/manifest.yaml lists, and it changes with every dependency bump. A key that no longer
+# matches renders imported attributes unlinked.
+[template.text_maps.upstream_docs]
+"https://opentelemetry.io/schemas/semconv-dev/1.46.0-unreleased" = "https://opentelemetry.io/docs/specs/semconv/registry/attributes/{namespace}/"

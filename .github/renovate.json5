@@ -4,25 +4,27 @@
     "config:best-practices",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
-  // The weaver and policy-pack versions live in versions.env, while the dependent
+  // The weaver and weaver-packages versions live in versions.env, while the dependent
   // semconv versions are pinned in model/manifest.yaml. The annotated comments (i.e. `# renovate:`)
   // next to them are used by Renovate to do its thing. Keep a custom manager match string
   // here for each annotated pin.
+  // The Renovate docs workflow commits regenerated docs to Renovate's branches as otelbot.
+  // Listing it keeps Renovate treating those branches as its own, so it goes on rebasing them.
+  "gitIgnoredAuthors": [
+    "197425009+otelbot@users.noreply.github.com"
+  ],
   "customManagers": [
     {
       "customType": "regex",
       "managerFilePatterns": [
         "/^versions\\.env$/",
-        "/^model/manifest\\.yaml$/",
-        // The test fixture pins the same dependency, and the packageRule below keeps
-        // them in lockstep with model/manifest.yaml in a single PR.
-        "/^templates_test/fixture/manifest\\.yaml$/"
+        "/^model/manifest\\.yaml$/"
       ],
       "matchStrings": [
         // versions.env: WEAVER_VERSION=vX.Y.Z
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+WEAVER_VERSION=(?<currentValue>\\S+)",
-        // versions.env: the policy-pack repo URL + commit SHA pair. git-refs tracks the branch named by `ref=` as currentValue and bumps the SHA as currentDigest
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+ref=(?<currentValue>\\S+)\\s+POLICY_REPO_URL=(?<packageName>\\S+)\\s+POLICY_REPO_REF=(?<currentDigest>\\S+)",
+        // versions.env: the weaver-packages repo URL + commit SHA pair. git-refs tracks the branch named by `ref=` as currentValue and bumps the SHA as currentDigest
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+ref=(?<currentValue>\\S+)\\s+WEAVER_PACKAGES_URL=(?<packageName>\\S+)\\s+WEAVER_PACKAGES_REF=(?<currentDigest>\\S+)",
         // model/manifest.yaml: the dependency's declared schema_url version
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+- schema_url: https://opentelemetry\\.io/schemas/(?<currentValue>\\d+\\.\\d+\\.\\d+)",
         // model/manifest.yaml: the same dependency's pinned git tag

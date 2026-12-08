@@ -59,6 +59,35 @@ jobs:
       - name: Regenerate docs
         run: make generate-all
 
+      # Renovate PRs only: hand the regenerated docs to the Renovate docs workflow, which commits
+      # them to the PR. Checks the PR's author, not `github.actor`, which is whoever acted last and
+      # is spoofable. A temporary index leaves the checkout's own index to the drift check below.
+      - name: Save the regenerated docs as a patch
+        id: docs-patch
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.user.login == 'renovate[bot]' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GIT_INDEX_FILE: ${{ runner.temp }}/docs-patch.index
+        run: |
+          set -euo pipefail
+          git read-tree HEAD
+          git add --all -- docs
+          git diff --cached --binary --no-renames HEAD -- docs > "$RUNNER_TEMP/docs.patch"
+          if [[ -s "$RUNNER_TEMP/docs.patch" ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the regenerated docs patch
+        if: steps.docs-patch.outputs.exists == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: renovate-docs
+          path: ${{ runner.temp }}/docs.patch
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Check committed docs are in sync
         uses: $/.github/actions/assert-no-drift
         with:
@@ -69,36 +98,12 @@ jobs:
             make generate-all
             git add docs/
 
-  templates:
-    name: Check Templates
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Read pinned weaver version
-        id: weaver
-        run: |
-          source versions.env
-          echo "version=$WEAVER_VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Install Weaver
-        uses: open-telemetry/weaver/.github/actions/setup-weaver@b53b64a67a6e6f452046471ccfc117d8f6db416b # v0.29.0
-        with:
-          version: ${{ steps.weaver.outputs.version }}
-
-      - name: Check doc templates against golden fixture output
-        run: make test-templates
-
   required-status-check:
     name: Run All Checks
     if: always()
     needs:
       - check
       - docs-drift
-      - templates
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
