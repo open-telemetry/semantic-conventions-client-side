@@ -119,7 +119,7 @@
 | `prerender` | development | Navigation to a page that was prerendered. |
 | `reload` | development | Navigation through a reload operation or a `Location.reload()` call. |
 | `restore` | development | Navigation restoring a page that was previously discarded by the browser. |
-| `soft-navigation` | development | Soft navigation within a single-page application. |
+| `soft-navigation` | development | Soft navigation within a single-page application as defined by the [Soft Navigations](https://wicg.github.io/soft-navigations/) specification. |
 
 ## `browser.web_vital.rating` values
 

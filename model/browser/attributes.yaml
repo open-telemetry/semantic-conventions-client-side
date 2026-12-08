@@ -534,7 +534,9 @@ attributes:
         - id: soft_navigation
           value: "soft-navigation"
           stability: development
-          brief: Soft navigation within a single-page application.
+          brief: >
+            Soft navigation within a single-page application as defined by the
+            [Soft Navigations](https://wicg.github.io/soft-navigations/) specification.
     stability: development
     brief: >
       The type of navigation, as reported by the
