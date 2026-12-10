@@ -531,9 +531,35 @@ attributes:
           value: "restore"
           stability: development
           brief: Navigation restoring a page that was previously discarded by the browser.
+        - id: soft_navigation
+          value: "soft-navigation"
+          stability: development
+          brief: >
+            Soft navigation within a single-page application as defined by the
+            [Soft Navigations](https://wicg.github.io/soft-navigations/) specification.
     stability: development
     brief: >
       The type of navigation, as reported by the
       [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type),
       with additional values reported by the web-vitals library.
     examples: ["navigate"]
+
+  - key: browser.web_vital.navigation_id
+    type: int
+    stability: development
+    brief: The browser-assigned ID identifying the navigation associated with the web vital.
+    note: >
+      Reported by the browser for both hard and soft navigations (for example via
+      `PerformanceEntry.navigationId`). When the browser reports `0` or does not expose
+      a navigation ID, this attribute SHOULD NOT be set.
+    examples: [1, 2]
+
+  - key: browser.web_vital.navigation_url
+    type: string
+    stability: development
+    brief: The URL of the navigation associated with the web vital.
+    note: >
+      Particularly relevant for soft navigations in single-page applications, where a web vital
+      can be reported after the current document URL has already changed. Instrumentations
+      SHOULD support URL sanitization or redaction before recording this attribute.
+    examples: ["https://www.example.com/products"]

@@ -45,7 +45,9 @@
 | `browser.web_vital.delta` | `double` | development | The delta between the current value and the last-reported value. See [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes). | `0.2` |
 | `browser.web_vital.id` | `string` | development | A unique ID representing this particular metric instance. | `v3-1677874579383-6381583661209` |
 | `browser.web_vital.name` | `enum` | development | Name of the web vital. | `cls` |
+| `browser.web_vital.navigation_id` | `int` | development | The browser-assigned ID identifying the navigation associated with the web vital. | `1`, `2` |
 | `browser.web_vital.navigation_type` | `enum` | development | The type of navigation, as reported by the [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type), with additional values reported by the web-vitals library. | `navigate` |
+| `browser.web_vital.navigation_url` | `string` | development | The URL of the navigation associated with the web vital. | `https://www.example.com/products` |
 | `browser.web_vital.rating` | `enum` | development | The rating of the web vital value against the "good", "needs improvement", and "poor" thresholds defined for the metric. | `good` |
 | `browser.web_vital.value` | `double` | development | Value of the web vital. | `1.0` |
 
@@ -117,6 +119,7 @@
 | `prerender` | development | Navigation to a page that was prerendered. |
 | `reload` | development | Navigation through a reload operation or a `Location.reload()` call. |
 | `restore` | development | Navigation restoring a page that was previously discarded by the browser. |
+| `soft-navigation` | development | Soft navigation within a single-page application as defined by the [Soft Navigations](https://wicg.github.io/soft-navigations/) specification. |
 
 ## `browser.web_vital.rating` values
 
@@ -196,3 +199,11 @@ The browser uses a fixed 300-byte allowance for response headers, added to the e
 ### `browser.resource_timing.worker_start`
 
 Corresponds to [`PerformanceResourceTiming.workerStart`](https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-workerstart). This timestamp includes service worker startup time when the worker is not already running. Zero if the request is not intercepted by a service worker, or if the timing-allow checks fail.
+
+### `browser.web_vital.navigation_id`
+
+Reported by the browser for both hard and soft navigations (for example via `PerformanceEntry.navigationId`). When the browser reports `0` or does not expose a navigation ID, this attribute SHOULD NOT be set.
+
+### `browser.web_vital.navigation_url`
+
+Particularly relevant for soft navigations in single-page applications, where a web vital can be reported after the current document URL has already changed. Instrumentations SHOULD support URL sanitization or redaction before recording this attribute.

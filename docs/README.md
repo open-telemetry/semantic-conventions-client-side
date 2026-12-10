@@ -13,7 +13,7 @@ in registries it depends on are documented in those respective repos.
 ## Attributes
 
 - [`app`](attributes/app.md) — 12 attributes
-- [`browser`](attributes/browser.md) — 44 attributes
+- [`browser`](attributes/browser.md) — 46 attributes
 - [`device`](attributes/device.md) — 4 attributes
 - [`enduser`](attributes/enduser.md) — 2 attributes
 - [`session`](attributes/session.md) — 2 attributes
