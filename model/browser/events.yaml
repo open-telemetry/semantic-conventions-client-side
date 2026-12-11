@@ -102,6 +102,8 @@ events:
         requirement_level: required
       - ref: browser.resource_timing.decoded_body_size
         requirement_level: required
+      - ref: browser.resource_timing.delivery_type
+        requirement_level: recommended
 
   - name: browser.resource_timing
     requirement_level: recommended
@@ -160,6 +162,8 @@ events:
       - ref: browser.resource_timing.next_hop_protocol
         requirement_level: required
       - ref: browser.resource_timing.render_blocking_status
+        requirement_level: recommended
+      - ref: browser.resource_timing.delivery_type
         requirement_level: recommended
 
   - name: browser.web_vital
