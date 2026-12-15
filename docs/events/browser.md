@@ -109,6 +109,7 @@ This event represents the timing milestones the browser recorded while loading t
 | `browser.resource_timing.connect_end` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes establishing the connection to the server. |
 | `browser.resource_timing.connect_start` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately before the browser starts to establish the connection to the server. |
 | `browser.resource_timing.decoded_body_size` | `int` | required | The size, in bytes, of the message body after removing any applied content encoding. |
+| `browser.resource_timing.delivery_type` | `enum` | recommended | How the resource was delivered, as reported by [`PerformanceResourceTiming.deliveryType`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/deliveryType). |
 | `browser.resource_timing.domain_lookup_end` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes the domain name lookup for the resource. |
 | `browser.resource_timing.domain_lookup_start` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately before the browser starts the domain name lookup for the resource. |
 | `browser.resource_timing.duration` | `double` | required | Time, in milliseconds, from the start of the navigation to the end of the load event. |
@@ -128,6 +129,10 @@ Zero if there was no previous document, or if the previous document has a differ
 ### `browser.navigation_timing.unload_event_start`
 
 Zero if there was no previous document, or if the previous document has a different origin.
+
+### `browser.resource_timing.delivery_type`
+
+The browser reports an empty string when neither value applies, and for a cross-origin resource that is not served with a `Timing-Allow-Origin` response header field, even if it came from the cache. The attribute is not set in either case.
 
 ### `browser.resource_timing.secure_connection_start`
 
@@ -195,6 +200,7 @@ The event timestamp MUST be set to the start of the resource load, using the ent
 | `browser.resource_timing.connect_end` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes establishing the connection to the server. |
 | `browser.resource_timing.connect_start` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately before the browser starts to establish the connection to the server. |
 | `browser.resource_timing.decoded_body_size` | `int` | required | The size, in bytes, of the message body after removing any applied content encoding. |
+| `browser.resource_timing.delivery_type` | `enum` | recommended | How the resource was delivered, as reported by [`PerformanceResourceTiming.deliveryType`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/deliveryType). |
 | `browser.resource_timing.domain_lookup_end` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes the domain name lookup for the resource. |
 | `browser.resource_timing.domain_lookup_start` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately before the browser starts the domain name lookup for the resource. |
 | `browser.resource_timing.duration` | `double` | required | The total time, in milliseconds, taken to fetch the resource. |
@@ -212,6 +218,10 @@ The event timestamp MUST be set to the start of the resource load, using the ent
 | `browser.resource_timing.transfer_size` | `int` | required | The transfer size of the resource, in bytes, as reported by the browser. |
 | `browser.resource_timing.worker_start` | `double` | required | Time, in milliseconds relative to the time origin of the document, immediately before starting the service worker, or dispatching the fetch event if it is already running. |
 | `url.full` | `string` | required | The URL of the resource. |
+
+### `browser.resource_timing.delivery_type`
+
+The browser reports an empty string when neither value applies, and for a cross-origin resource that is not served with a `Timing-Allow-Origin` response header field, even if it came from the cache. The attribute is not set in either case.
 
 ### `browser.resource_timing.next_hop_protocol`
 

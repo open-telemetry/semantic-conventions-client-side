@@ -26,6 +26,7 @@
 | `browser.resource_timing.connect_end` | `double` | development | Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes establishing the connection to the server. | `12.8` |
 | `browser.resource_timing.connect_start` | `double` | development | Time, in milliseconds relative to the time origin of the document, immediately before the browser starts to establish the connection to the server. | `3.6` |
 | `browser.resource_timing.decoded_body_size` | `int` | development | The size, in bytes, of the message body after removing any applied content encoding. | `10240` |
+| `browser.resource_timing.delivery_type` | `enum` | development | How the resource was delivered, as reported by [`PerformanceResourceTiming.deliveryType`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/deliveryType). | `cache` |
 | `browser.resource_timing.domain_lookup_end` | `double` | development | Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes the domain name lookup for the resource. | `3.6` |
 | `browser.resource_timing.domain_lookup_start` | `double` | development | Time, in milliseconds relative to the time origin of the document, immediately before the browser starts the domain name lookup for the resource. | `1.4` |
 | `browser.resource_timing.duration` | `double` | development | The total time, in milliseconds, taken to fetch the resource. | `42.3` |
@@ -82,6 +83,15 @@
 | `back_forward` | development | Navigation through the browser's history traversal, e.g. the back or forward button. |
 | `navigate` | development | Navigation started by clicking a link, entering a URL, a form submission, or a script operation. |
 | `reload` | development | Navigation through a reload operation or a `Location.reload()` call. |
+
+## `browser.resource_timing.delivery_type` values
+
+`browser.resource_timing.delivery_type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Stability | Description |
+|---|---|---|
+| `cache` | development | The resource was retrieved from the cache. |
+| `navigational-prefetch` | development | The resource was retrieved from a response prefetched through the [Speculation Rules API](https://developer.mozilla.org/docs/Web/API/Speculation_Rules_API). |
 
 ## `browser.resource_timing.render_blocking_status` values
 
@@ -172,6 +182,10 @@ Note that some (but not all) of these values can overlap with values
 in the [`os.type` and `os.name` attributes](https://opentelemetry.io/docs/specs/semconv/registry/attributes/os/).
 However, for consistency, the values in the `browser.platform` attribute
 should capture the exact value that the user agent provides.
+
+### `browser.resource_timing.delivery_type`
+
+The browser reports an empty string when neither value applies, and for a cross-origin resource that is not served with a `Timing-Allow-Origin` response header field, even if it came from the cache. The attribute is not set in either case.
 
 ### `browser.resource_timing.next_hop_protocol`
 
