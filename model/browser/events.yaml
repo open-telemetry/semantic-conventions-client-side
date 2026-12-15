@@ -14,6 +14,42 @@ events:
       - ref: browser.console.method
         requirement_level: required
 
+  - name: browser.element_timing
+    requirement_level: recommended
+    stability: development
+    brief: >
+      This event represents the render and load timing of an element marked with the
+      `elementtiming` attribute, as reported by the
+      [Element Timing API](https://www.w3.org/TR/element-timing/).
+    note: >
+      The timings are in milliseconds, relative to the time origin of the document.
+      The event timestamp is the `startTime` of the entry.
+      The default severity number is INFO (9).
+    attributes:
+      - ref: browser.element_timing.identifier
+        requirement_level: required
+      - ref: browser.element_timing.render_time
+        requirement_level: required
+      - ref: browser.element_timing.start_time
+        requirement_level: required
+      - ref: browser.element_timing.element
+        requirement_level:
+          conditionally_required: >
+            If the element is still in the document when the entry is processed.
+      - ref: browser.element_timing.load_time
+        requirement_level:
+          conditionally_required: If the element is an image.
+      - ref: url.full
+        requirement_level:
+          conditionally_required: If the element is an image.
+        brief: The URL of the image resource.
+      - ref: browser.element_timing.natural_width
+        requirement_level:
+          conditionally_required: If the element is an image.
+      - ref: browser.element_timing.natural_height
+        requirement_level:
+          conditionally_required: If the element is an image.
+
   - name: browser.navigation
     requirement_level: recommended
     stability: development

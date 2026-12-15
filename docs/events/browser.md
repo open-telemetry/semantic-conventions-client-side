@@ -16,6 +16,98 @@ The body of the event is the serialized console arguments. The default severity 
 |---|---|---|---|
 | `browser.console.method` | `enum` | required | The console method that was called. |
 
+## `browser.element_timing`
+
+**Stability:** development
+
+**Requirement level:** recommended
+
+This event represents the render and load timing of an element marked with the `elementtiming` attribute, as reported by the [Element Timing API](https://www.w3.org/TR/element-timing/).
+
+The timings are in milliseconds, relative to the time origin of the document. The event timestamp is the `startTime` of the entry. The default severity number is INFO (9).
+
+| Attribute | Type | Requirement level | Description |
+|---|---|---|---|
+| `browser.element_timing.element` | `string` | conditionally required (If the element is still in the document when the entry is processed.) | The lower-cased tag name of the observed element. |
+| `browser.element_timing.identifier` | `string` | required | The value of the `elementtiming` attribute that identifies the observed element. |
+| `browser.element_timing.load_time` | `double` | conditionally required (If the element is an image.) | Time, in milliseconds relative to the time origin of the document, at which the resource of the element finished loading. |
+| `browser.element_timing.natural_height` | `int` | conditionally required (If the element is an image.) | The intrinsic height of the image, in CSS pixels. |
+| `browser.element_timing.natural_width` | `int` | conditionally required (If the element is an image.) | The intrinsic width of the image, in CSS pixels. |
+| `browser.element_timing.render_time` | `double` | required | Time, in milliseconds relative to the time origin of the document, at which the element was rendered. |
+| `browser.element_timing.start_time` | `double` | required | Time, in milliseconds relative to the time origin of the document, at which the element was first rendered: `browser.element_timing.render_time` if it is non-zero, otherwise `browser.element_timing.load_time`. |
+| `url.full` | `string` | conditionally required (If the element is an image.) | The URL of the image resource. |
+
+### `browser.element_timing.element`
+
+Not available if the element left the document before the entry was processed.
+
+### `browser.element_timing.identifier`
+
+Corresponds to [`PerformanceElementTiming.identifier`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-identifier).
+
+### `browser.element_timing.load_time`
+
+Corresponds to [`PerformanceElementTiming.loadTime`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-loadtime). Only reported for image elements.
+
+### `browser.element_timing.natural_height`
+
+Corresponds to [`PerformanceElementTiming.naturalHeight`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-naturalheight). Only reported for image elements.
+
+### `browser.element_timing.natural_width`
+
+Corresponds to [`PerformanceElementTiming.naturalWidth`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-naturalwidth). Only reported for image elements.
+
+### `browser.element_timing.render_time`
+
+Corresponds to [`PerformanceElementTiming.renderTime`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-rendertime). For a cross-origin image that is not served with a `Timing-Allow-Origin` response header field, the browser reports zero or a coarsened value, so a zero here can mean the value is not available. Use `browser.element_timing.start_time` for a value that is always populated.
+
+### `browser.element_timing.start_time`
+
+Corresponds to [`PerformanceEntry.startTime`](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/startTime) of the element timing entry.
+
+### `url.full`
+
+For network calls, URL usually has `scheme://host[:port][path][?query][#fragment]` format, where the fragment
+is not transmitted over HTTP, but if it is known, it SHOULD be included nevertheless.
+
+`url.full` MUST NOT contain credentials passed via URL in form of `https://username:password@www.example.com/`.
+In such case username and password SHOULD be redacted and attribute's value SHOULD be `https://REDACTED:REDACTED@www.example.com/`.
+
+`url.full` SHOULD capture the absolute URL when it is available (or can be reconstructed).
+
+Sensitive content provided in `url.full` SHOULD be scrubbed when instrumentations can identify it.
+
+![Development](https://img.shields.io/badge/-development-blue)
+Query string values for the following keys SHOULD be redacted by default and replaced by the
+value `REDACTED`:
+
+* [`X-Amz-Signature`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.html)
+* [`X-Amz-Credential`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.html)
+* [`X-Amz-Security-Token`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.html)
+* [`AWSAccessKeyId`](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html#RESTAuthenticationQueryStringAuth)
+* [`Signature`](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-canned-policy.html)
+* [`sig`](https://learn.microsoft.com/azure/storage/common/storage-sas-overview#sas-token)
+* [`X-Goog-Signature`](https://cloud.google.com/storage/docs/access-control/signed-urls)
+
+Several of these keys are used by more than one service or signing scheme. Each link
+points to one representative usage rather than an exhaustive list, and does not narrow
+the scope of the key to the linked service or signing scheme.
+
+This list is subject to change over time.
+
+Matching of query parameter keys against the sensitive list SHOULD be case-sensitive.
+
+![Development](https://img.shields.io/badge/-development-blue)
+Instrumentation MAY provide a way to override this list via declarative configuration.
+If so, it SHOULD use the `sensitive_query_parameters` property
+(an array of case-sensitive strings with minimum items 0) under
+`.instrumentation/development.general.sanitization.url`.
+This list is a full override of the default sensitive query parameter keys,
+it is not a list of keys in addition to the defaults.
+
+When a query string value is redacted, the query string key SHOULD still be preserved, e.g.
+`https://www.example.com/path?color=blue&sig=REDACTED`.
+
 ## `browser.navigation`
 
 **Stability:** development

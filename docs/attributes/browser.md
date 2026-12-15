@@ -7,6 +7,13 @@
 | `browser.brands` | `string[]` | development | Array of brand name and version separated by a space. | `[" Not A;Brand 99", "Chromium 99", "Chrome 99"]` |
 | `browser.console.method` | `enum` | development | The console method that was called. | `error` |
 | `browser.document.url.full` | `string` | development | Absolute URL of the current browser document according to [RFC3986](https://www.rfc-editor.org/rfc/rfc3986). | `https://www.example.com/search?q=OpenTelemetry#SemConv` |
+| `browser.element_timing.element` | `string` | development | The lower-cased tag name of the observed element. | `img`, `p` |
+| `browser.element_timing.identifier` | `string` | development | The value of the `elementtiming` attribute that identifies the observed element. | `hero-image`, `main-heading` |
+| `browser.element_timing.load_time` | `double` | development | Time, in milliseconds relative to the time origin of the document, at which the resource of the element finished loading. | `790.2` |
+| `browser.element_timing.natural_height` | `int` | development | The intrinsic height of the image, in CSS pixels. | `630` |
+| `browser.element_timing.natural_width` | `int` | development | The intrinsic width of the image, in CSS pixels. | `1200` |
+| `browser.element_timing.render_time` | `double` | development | Time, in milliseconds relative to the time origin of the document, at which the element was rendered. | `812.4` |
+| `browser.element_timing.start_time` | `double` | development | Time, in milliseconds relative to the time origin of the document, at which the element was first rendered: `browser.element_timing.render_time` if it is non-zero, otherwise `browser.element_timing.load_time`. | `812.4` |
 | `browser.language` | `string` | development | Preferred language of the user using the browser. | `en`, `en-US`, `fr`, `fr-FR` |
 | `browser.mobile` | `boolean` | development | A boolean that is true if the browser is running on a mobile device. |  |
 | `browser.navigation.hash_change` | `boolean` | development | Whether the navigation added or changed the fragment of the URL. | `true`, `false` |
@@ -143,6 +150,34 @@
 ### `browser.brands`
 
 This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.brands`).
+
+### `browser.element_timing.element`
+
+Not available if the element left the document before the entry was processed.
+
+### `browser.element_timing.identifier`
+
+Corresponds to [`PerformanceElementTiming.identifier`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-identifier).
+
+### `browser.element_timing.load_time`
+
+Corresponds to [`PerformanceElementTiming.loadTime`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-loadtime). Only reported for image elements.
+
+### `browser.element_timing.natural_height`
+
+Corresponds to [`PerformanceElementTiming.naturalHeight`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-naturalheight). Only reported for image elements.
+
+### `browser.element_timing.natural_width`
+
+Corresponds to [`PerformanceElementTiming.naturalWidth`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-naturalwidth). Only reported for image elements.
+
+### `browser.element_timing.render_time`
+
+Corresponds to [`PerformanceElementTiming.renderTime`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-rendertime). For a cross-origin image that is not served with a `Timing-Allow-Origin` response header field, the browser reports zero or a coarsened value, so a zero here can mean the value is not available. Use `browser.element_timing.start_time` for a value that is always populated.
+
+### `browser.element_timing.start_time`
+
+Corresponds to [`PerformanceEntry.startTime`](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/startTime) of the element timing entry.
 
 ### `browser.language`
 
