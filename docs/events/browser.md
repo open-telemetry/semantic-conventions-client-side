@@ -16,6 +16,54 @@ The body of the event is the serialized console arguments. The default severity 
 |---|---|---|---|
 | `browser.console.method` | `enum` | required | The console method that was called. |
 
+## `browser.long_animation_frame`
+
+**Stability:** development
+
+**Requirement level:** recommended
+
+This event represents a frame that took long to render, as reported by the [Long Animation Frames API](https://w3c.github.io/long-animation-frames/).
+
+The event timestamp is the start time of the frame. The default severity number is INFO (9).
+
+| Attribute | Type | Requirement level | Description |
+|---|---|---|---|
+| `browser.long_animation_frame.blocking_duration` | `double` | required | Time, in milliseconds, during which the main thread was blocked from responding to high-priority tasks such as user input. |
+| `browser.long_animation_frame.duration` | `double` | required | The total duration of the frame, in milliseconds. |
+| `browser.long_animation_frame.first_ui_event_timestamp` | `double` | conditionally required (If a UI event was queued during the frame.) | Time, in milliseconds relative to the time origin of the document, of the first UI event (such as a mouse or keyboard event) queued during the frame. |
+| `browser.long_animation_frame.render_start` | `double` | conditionally required (If the frame had a rendering cycle.) | Time, in milliseconds relative to the time origin of the document, at which the rendering cycle of the frame started. |
+| `browser.long_animation_frame.scripts` | `any` | conditionally required (If the frame has script entries.) | The scripts that contributed to the frame, as reported by [`PerformanceLongAnimationFrameTiming.scripts`](https://w3c.github.io/long-animation-frames/#dom-performancelonganimationframetiming-scripts). |
+| `browser.long_animation_frame.start_time` | `double` | required | Start time of the frame, in milliseconds relative to the time origin of the document. |
+| `browser.long_animation_frame.style_and_layout_start` | `double` | conditionally required (If the frame had a style and layout calculation.) | Time, in milliseconds relative to the time origin of the document, at which the style and layout calculation of the frame started. |
+
+### `browser.long_animation_frame.blocking_duration`
+
+Corresponds to [`PerformanceLongAnimationFrameTiming.blockingDuration`](https://w3c.github.io/long-animation-frames/#dom-performancelonganimationframetiming-blockingduration). It is the sum, over the tasks in the frame that ran longer than 50 milliseconds, of each task's duration minus 50 milliseconds, with the rendering time added to the longest of them. It is not the total blocked time of the frame.
+
+### `browser.long_animation_frame.duration`
+
+Corresponds to [`PerformanceEntry.duration`](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/duration). A frame is reported when this duration is at least 50 milliseconds.
+
+### `browser.long_animation_frame.first_ui_event_timestamp`
+
+Corresponds to [`PerformanceLongAnimationFrameTiming.firstUIEventTimestamp`](https://w3c.github.io/long-animation-frames/#dom-performancelonganimationframetiming-firstuieventtimestamp). Not set when the browser reports zero, which means no UI event was queued during the frame.
+
+### `browser.long_animation_frame.render_start`
+
+Corresponds to [`PerformanceLongAnimationFrameTiming.renderStart`](https://w3c.github.io/long-animation-frames/#dom-performancelonganimationframetiming-renderstart). Not set when the browser reports zero, which means the frame had no rendering cycle.
+
+### `browser.long_animation_frame.scripts`
+
+An array of maps, one per [`PerformanceScriptTiming`](https://developer.mozilla.org/docs/Web/API/PerformanceScriptTiming) entry. Each map has the keys `start_time`, `duration`, `execution_start`, `invoker`, `invoker_type`, `source_url`, `source_function_name`, `source_char_position`, `pause_duration`, `forced_style_and_layout_duration` and `window_attribution`, which correspond to the properties of the same name in camel case. Times and durations are in milliseconds. `invoker` and `source_url` may contain URLs, which should be sanitized to avoid capturing sensitive data. Not set when the frame has no script entries.
+
+### `browser.long_animation_frame.start_time`
+
+Corresponds to [`PerformanceEntry.startTime`](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/startTime).
+
+### `browser.long_animation_frame.style_and_layout_start`
+
+Corresponds to [`PerformanceLongAnimationFrameTiming.styleAndLayoutStart`](https://w3c.github.io/long-animation-frames/#dom-performancelonganimationframetiming-styleandlayoutstart). Not set when the browser reports zero, which means the frame had no style and layout calculation.
+
 ## `browser.navigation`
 
 **Stability:** development
