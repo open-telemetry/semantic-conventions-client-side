@@ -450,6 +450,91 @@ attributes:
       came from the cache. The attribute is not set in either case.
     examples: ["cache"]
 
+  # Element timing
+  #
+  # Sourced from the [Element Timing API](https://www.w3.org/TR/element-timing/)
+  # (`PerformanceElementTiming`).
+
+  - key: browser.element_timing.identifier
+    type: string
+    stability: development
+    brief: >
+      The value of the `elementtiming` attribute that identifies the observed element.
+    note: >
+      Corresponds to
+      [`PerformanceElementTiming.identifier`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-identifier).
+    examples: ["hero-image", "main-heading"]
+
+  - key: browser.element_timing.element
+    type: string
+    stability: development
+    brief: >
+      The lower-cased tag name of the observed element.
+    note: >
+      Not available if the element left the document before the entry was processed.
+    examples: ["img", "p"]
+
+  - key: browser.element_timing.render_time
+    type: double
+    stability: development
+    brief: >
+      Time, in milliseconds relative to the time origin of the document, at which the element
+      was rendered.
+    note: >
+      Corresponds to
+      [`PerformanceElementTiming.renderTime`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-rendertime).
+      For a cross-origin image that is not served with a `Timing-Allow-Origin` response header
+      field, the browser reports zero or a coarsened value, so a zero here can mean the value is
+      not available. Use `browser.element_timing.start_time` for a value that is always populated.
+    examples: [812.4]
+
+  - key: browser.element_timing.load_time
+    type: double
+    stability: development
+    brief: >
+      Time, in milliseconds relative to the time origin of the document, at which the resource
+      of the element finished loading.
+    note: >
+      Corresponds to
+      [`PerformanceElementTiming.loadTime`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-loadtime).
+      Only reported for image elements.
+    examples: [790.2]
+
+  - key: browser.element_timing.start_time
+    type: double
+    stability: development
+    brief: >
+      Time, in milliseconds relative to the time origin of the document, at which the element
+      was first rendered: `browser.element_timing.render_time` if it is non-zero, otherwise
+      `browser.element_timing.load_time`.
+    note: >
+      Corresponds to
+      [`PerformanceEntry.startTime`](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/startTime)
+      of the element timing entry.
+    examples: [812.4]
+
+  - key: browser.element_timing.natural_width
+    type: int
+    stability: development
+    brief: >
+      The intrinsic width of the image, in CSS pixels.
+    note: >
+      Corresponds to
+      [`PerformanceElementTiming.naturalWidth`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-naturalwidth).
+      Only reported for image elements.
+    examples: [1200]
+
+  - key: browser.element_timing.natural_height
+    type: int
+    stability: development
+    brief: >
+      The intrinsic height of the image, in CSS pixels.
+    note: >
+      Corresponds to
+      [`PerformanceElementTiming.naturalHeight`](https://www.w3.org/TR/element-timing/#dom-performanceelementtiming-naturalheight).
+      Only reported for image elements.
+    examples: [630]
+
   # Web vitals
 
   - key: browser.web_vital.name

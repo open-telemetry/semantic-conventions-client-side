@@ -13,7 +13,7 @@ in registries it depends on are documented in those respective repos.
 ## Attributes
 
 - [`app`](attributes/app.md) — 12 attributes
-- [`browser`](attributes/browser.md) — 45 attributes
+- [`browser`](attributes/browser.md) — 52 attributes
 - [`device`](attributes/device.md) — 4 attributes
 - [`enduser`](attributes/enduser.md) — 2 attributes
 - [`session`](attributes/session.md) — 2 attributes
@@ -21,7 +21,7 @@ in registries it depends on are documented in those respective repos.
 ## Events
 
 - [`app`](events/app.md) — 4 events
-- [`browser`](events/browser.md) — 5 events
+- [`browser`](events/browser.md) — 6 events
 - [`device`](events/device.md) — 1 event
 - [`session`](events/session.md) — 2 events
 
