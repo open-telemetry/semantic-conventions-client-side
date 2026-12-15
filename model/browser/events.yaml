@@ -14,6 +14,35 @@ events:
       - ref: browser.console.method
         requirement_level: required
 
+  - name: browser.long_animation_frame
+    requirement_level: recommended
+    stability: development
+    brief: >
+      This event represents a frame that took long to render, as reported by the
+      [Long Animation Frames API](https://w3c.github.io/long-animation-frames/).
+    note: >
+      The event timestamp is the start time of the frame.
+      The default severity number is INFO (9).
+    attributes:
+      - ref: browser.long_animation_frame.start_time
+        requirement_level: required
+      - ref: browser.long_animation_frame.duration
+        requirement_level: required
+      - ref: browser.long_animation_frame.blocking_duration
+        requirement_level: required
+      - ref: browser.long_animation_frame.render_start
+        requirement_level:
+          conditionally_required: If the frame had a rendering cycle.
+      - ref: browser.long_animation_frame.style_and_layout_start
+        requirement_level:
+          conditionally_required: If the frame had a style and layout calculation.
+      - ref: browser.long_animation_frame.first_ui_event_timestamp
+        requirement_level:
+          conditionally_required: If a UI event was queued during the frame.
+      - ref: browser.long_animation_frame.scripts
+        requirement_level:
+          conditionally_required: If the frame has script entries.
+
   - name: browser.navigation
     requirement_level: recommended
     stability: development
