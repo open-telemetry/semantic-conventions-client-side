@@ -427,6 +427,29 @@ attributes:
       [`PerformanceResourceTiming.renderBlockingStatus`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/renderBlockingStatus).
     examples: ["blocking"]
 
+  - key: browser.resource_timing.delivery_type
+    type:
+      members:
+        - id: cache
+          value: "cache"
+          stability: development
+          brief: The resource was retrieved from the cache.
+        - id: navigational_prefetch
+          value: "navigational-prefetch"
+          stability: development
+          brief: >
+            The resource was retrieved from a response prefetched through the
+            [Speculation Rules API](https://developer.mozilla.org/docs/Web/API/Speculation_Rules_API).
+    stability: development
+    brief: >
+      How the resource was delivered, as reported by
+      [`PerformanceResourceTiming.deliveryType`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/deliveryType).
+    note: >
+      The browser reports an empty string when neither value applies, and for a cross-origin
+      resource that is not served with a `Timing-Allow-Origin` response header field, even if it
+      came from the cache. The attribute is not set in either case.
+    examples: ["cache"]
+
   # Web vitals
 
   - key: browser.web_vital.name
