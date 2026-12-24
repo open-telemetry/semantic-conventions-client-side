@@ -1,0 +1,6 @@
+file_format: definition/2
+
+imports:
+  events:
+    # Uncaught errors and unhandled promise rejections are reported with the core event.
+    - exception
