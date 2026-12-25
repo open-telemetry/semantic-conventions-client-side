@@ -2,8 +2,8 @@
 #
 # It exists to exercise the provenance filters in
 # templates/registry/markdown/weaver.yaml, which only do anything when a registry
-# imports groups from a dependency. The real model under model/ has no `imports`
-# block, so a broken filter is invisible there.
+# imports groups from a dependency. The real model under model/ imports only the
+# core `exception` event, so most of the filters do nothing there.
 
 # `schema_url` alone identifies this registry: everything before the last `/` (minus the scheme)
 # is its name, e.g. `opentelemetry.io/schemas/client-side-fixture-dev`, and the last segment is its version.
